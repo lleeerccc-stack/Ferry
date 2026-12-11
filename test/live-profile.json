@@ -1,0 +1,18 @@
+{
+  "proxies": [
+    {"id": "A0000000-0000-0000-0000-000000000001", "name": "上游SOCKS", "kind": "socks5", "host": "127.0.0.1", "port": 17893},
+    {"id": "B0000000-0000-0000-0000-000000000002", "name": "上游HTTP", "kind": "http", "host": "127.0.0.1", "port": 17894}
+  ],
+  "chains": [
+    {"id": "C0000000-0000-0000-0000-000000000003", "name": "测试链", "hops": [
+      {"kind": "proxy", "ref": "A0000000-0000-0000-0000-000000000001"},
+      {"kind": "proxy", "ref": "B0000000-0000-0000-0000-000000000002"}
+    ]}
+  ],
+  "rules": [
+    {"name": "curl 屏蔽 example.com", "apps": [{"id": "D0000000-0000-0000-0000-000000000004", "kind": "process", "value": "curl", "display": "curl"}], "hosts": "example.com", "target": {"kind": "block"}},
+    {"name": "Safari 屏蔽 apple.com", "apps": [{"id": "E0000000-0000-0000-0000-000000000005", "kind": "bundle", "value": "/Applications/Safari.app", "display": "Safari"}], "hosts": "apple.com", "target": {"kind": "block"}},
+    {"name": "curl 访问 example.net 走代理链", "apps": [{"id": "F0000000-0000-0000-0000-000000000006", "kind": "process", "value": "curl", "display": "curl"}], "hosts": "example.net", "ports": "443", "target": {"kind": "chain", "ref": "C0000000-0000-0000-0000-000000000003"}}
+  ],
+  "settings": {"mode": "local", "mixedPort": 17891, "logLevel": "info", "defaultTarget": {"kind": "direct"}}
+}

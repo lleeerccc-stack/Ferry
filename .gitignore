@@ -1,0 +1,6 @@
+.build/
+build/
+dist/
+vendor/
+test/report.txt
+.DS_Store

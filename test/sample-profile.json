@@ -1,0 +1,25 @@
+{
+  "proxies": [
+    {"id": "11111111-1111-1111-1111-111111111111", "name": "本机 Clash", "kind": "http", "host": "127.0.0.1", "port": 7897},
+    {"id": "22222222-2222-2222-2222-222222222222", "name": "日本 SOCKS", "kind": "socks5", "host": "jp.example.com", "port": 1080, "username": "u", "password": "p\"w,d"},
+    {"id": "33333333-3333-3333-3333-333333333333", "name": "美国 SS (备用)", "kind": "shadowsocks", "host": "us.example.com", "port": 8388, "password": "secret", "cipher": "aes-256-gcm"}
+  ],
+  "subscriptions": [
+    {"id": "44444444-4444-4444-4444-444444444444", "name": "机场", "url": "https://sub.example.com/clash?token=abc", "autoSelect": true}
+  ],
+  "chains": [
+    {"id": "55555555-5555-5555-5555-555555555555", "name": "三跳", "hops": [
+      {"kind": "subscription", "ref": "44444444-4444-4444-4444-444444444444"},
+      {"kind": "proxy", "ref": "22222222-2222-2222-2222-222222222222"},
+      {"kind": "proxy", "ref": "33333333-3333-3333-3333-333333333333"}
+    ]}
+  ],
+  "rules": [
+    {"name": "Chrome 走日本", "apps": [{"id": "66666666-6666-6666-6666-666666666666", "kind": "bundle", "value": "/Applications/Google Chrome.app", "display": "Google Chrome"}], "target": {"kind": "proxy", "ref": "22222222-2222-2222-2222-222222222222"}},
+    {"name": "curl 访问 github 443 走链", "apps": [{"id": "77777777-7777-7777-7777-777777777777", "kind": "process", "value": "curl", "display": "curl"}, {"id": "88888888-8888-8888-8888-888888888888", "kind": "bundle", "value": "/Applications/Foo (Beta).app", "display": "Foo"}], "hosts": "github.com; *.githubusercontent.com\n140.82.0.0/16", "ports": "443; 8000-9000", "target": {"kind": "chain", "ref": "55555555-5555-5555-5555-555555555555"}},
+    {"name": "屏蔽广告", "hosts": "*.doubleclick.net, ads*.example.com", "target": {"kind": "block"}},
+    {"name": "坏规则", "hosts": "bad host!!", "target": {"kind": "proxy", "ref": "99999999-9999-9999-9999-999999999999"}},
+    {"name": "关闭的", "enabled": false, "hosts": "x.com", "target": {"kind": "direct"}}
+  ],
+  "settings": {"defaultTarget": {"kind": "subscription", "ref": "44444444-4444-4444-4444-444444444444"}}
+}
